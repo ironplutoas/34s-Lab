@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+
+const blogs = await getCollection('blog');
+---
+
+<BaseLayout title="博客">
+  <section class="page-header">
+    <h1>技术博客</h1>
+    <p class="page-desc">深入讨论嵌入式设计、驱动开发实践</p>
+  </section>
+
+  <section class="blog-grid">
+    <div class="grid grid-2">
+      {blogs.map(entry => (
+        <BlogCard
+          title={entry.data.title}
+          excerpt={entry.data.excerpt}
+          tags={entry.data.tags}
+          date={entry.data.date.toLocaleDateString('zh-CN')}
+          href={`/blog/${entry.slug}`}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .page-header h1 {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .page-desc {
+    color: var(--color-olive-gray);
+    font-size: 1rem;
+  }
+
+  .blog-grid {
+    padding-bottom: var(--spacing-2xl);
+  }
+</style>

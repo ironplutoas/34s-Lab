@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NoteCard from '../components/NoteCard.astro';
+import { getCollection } from 'astro:content';
+
+const notes = await getCollection('notes');
+---
+
+<BaseLayout title="笔记">
+  <section class="page-header">
+    <h1>学习笔记</h1>
+    <p class="page-desc">嵌入式系统知识点总结，持续迭代更新</p>
+  </section>
+
+  <section class="notes-list">
+    {notes.map(entry => (
+      <NoteCard
+        title={entry.data.title}
+        tags={entry.data.tags}
+        date={entry.data.date.toLocaleDateString('zh-CN')}
+        href={`/notes/${entry.slug}`}
+      />
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .page-header h1 {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .page-desc {
+    color: var(--color-olive-gray);
+    font-size: 1rem;
+  }
+
+  .notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+</style>

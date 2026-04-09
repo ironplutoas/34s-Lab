@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TagList from '../../components/TagList.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const blogs = await getCollection('blog');
+  return blogs.map(entry => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<BaseLayout title={entry.data.title}>
+  <article class="article">
+    <header class="article-header">
+      <h1>{entry.data.title}</h1>
+      <div class="article-meta">
+        <span class="article-date">{entry.data.date.toLocaleDateString('zh-CN')}</span>
+        <TagList tags={entry.data.tags} />
+      </div>
+      <p class="article-excerpt">{entry.data.excerpt}</p>
+    </header>
+
+    <div class="article-content">
+      <Content />
+    </div>
+
+    <footer class="article-footer">
+      <a href="/blog" class="back-link">返回博客列表</a>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    max-width: 800px;
+  }
+
+  .article-header {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .article-header h1 {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .article-date {
+    font-size: 0.875rem;
+    color: var(--color-stone-gray);
+  }
+
+  .article-excerpt {
+    font-size: 1.125rem;
+    color: var(--color-olive-gray);
+    line-height: 1.5;
+  }
+
+  .article-content {
+    line-height: 1.7;
+  }
+
+  .article-content :global(h2) {
+    margin-top: var(--spacing-2xl);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .article-content :global(h3) {
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .article-content :global(p) {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .article-footer {
+    margin-top: var(--spacing-3xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border-cream);
+  }
+
+  .back-link {
+    color: var(--color-olive-gray);
+    font-size: 0.875rem;
+  }
+</style>

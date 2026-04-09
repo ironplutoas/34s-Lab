@@ -1,0 +1,166 @@
+---
+const navLinks = [
+  { href: '/', label: '首页' },
+  { href: '/projects', label: '项目' },
+  { href: '/notes', label: '笔记' },
+  { href: '/blog', label: '博客' },
+  { href: '/about', label: '关于' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="header">
+  <nav class="nav container">
+    <a href="/" class="logo">34's Lab</a>
+
+    <ul class="nav-links">
+      {navLinks.map(link => (
+        <li>
+          <a
+            href={link.href}
+            class:list={['nav-link', { active: currentPath === link.href }]}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <button class="mobile-menu-btn" aria-label="打开菜单">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </nav>
+
+  <div class="mobile-menu">
+    <ul class="mobile-nav-links">
+      {navLinks.map(link => (
+        <li>
+          <a href={link.href} class:list={['mobile-nav-link', { active: currentPath === link.href }]}>
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const mobileMenu = document.querySelector('.mobile-menu');
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+
+        const isOpen = mobileMenu.classList.contains('open');
+        menuBtn.setAttribute('aria-expanded', isOpen);
+        menuBtn.setAttribute('aria-label', isOpen ? '关闭菜单' : '打开菜单');
+      });
+
+      // 点击链接后关闭菜单
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.setAttribute('aria-label', '打开菜单');
+        });
+      });
+    }
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    background-color: var(--color-parchment);
+    border-bottom: 1px solid var(--color-border-cream);
+    z-index: 100;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .logo {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-near-black);
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-lg);
+  }
+
+  .nav-link {
+    font-size: 0.9375rem;
+    color: var(--color-olive-gray);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--color-near-black);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    padding: var(--spacing-sm);
+    color: var(--color-near-black);
+    cursor: pointer;
+  }
+
+  .mobile-menu {
+    display: none;
+    background-color: var(--color-parchment);
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border-cream);
+  }
+
+  .mobile-nav-links {
+    list-style: none;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: var(--spacing-md);
+    color: var(--color-olive-gray);
+    font-size: 1rem;
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link.active {
+    color: var(--color-near-black);
+    background-color: var(--color-ivory);
+    border-radius: var(--radius-md);
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: block;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+  }
+</style>

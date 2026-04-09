@@ -1,0 +1,54 @@
+---
+import TagList from './TagList.astro';
+
+interface Props {
+  title: string;
+  excerpt: string;
+  tags: string[];
+  date: string;
+  href: string;
+}
+
+const { title, excerpt, tags, date, href } = Astro.props;
+---
+
+<a href={href} class="content-card blog-card">
+  <h3 class="card-title">{title}</h3>
+  <p class="card-excerpt">{excerpt}</p>
+  <div class="card-meta">
+    <span class="card-date">{date}</span>
+    <TagList tags={tags} />
+  </div>
+</a>
+
+<style>
+  .blog-card {
+    padding: var(--spacing-lg);
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+    color: var(--color-near-black);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .card-excerpt {
+    font-size: 0.875rem;
+    color: var(--color-olive-gray);
+    line-height: 1.5;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .card-date {
+    font-size: 0.75rem;
+    color: var(--color-stone-gray);
+  }
+</style>

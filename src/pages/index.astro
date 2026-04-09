@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionCard from '../components/SectionCard.astro';
+
+const sections = [
+  {
+    href: '/projects',
+    title: '项目展示',
+    description: '固件开发实践项目，从 MCU 实验到驱动学习',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+      <path d="M2 17l10 5 10-5"></path>
+      <path d="M2 12l10 5 10-5"></path>
+    </svg>`
+  },
+  {
+    href: '/notes',
+    title: '学习笔记',
+    description: '嵌入式系统知识点总结，持续迭代更新',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+      <polyline points="14,2 14,8 20,8"></polyline>
+      <line x1="16" y1="13" x2="8" y2="13"></line>
+      <line x1="16" y1="17" x2="8" y2="17"></line>
+    </svg>`
+  },
+  {
+    href: '/blog',
+    title: '技术博客',
+    description: '深入讨论嵌入式设计、驱动开发实践',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 0-2-2h7m0 0V5a2 2 0 0 0-2-2h-5"></path>
+    </svg>`
+  },
+  {
+    href: '/about',
+    title: '关于我',
+    description: '固件工程师的学习历程与联系方式',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </svg>`
+  }
+];
+---
+
+<BaseLayout title="首页">
+  <Hero
+    title="从寄存器到操作系统，探索底层世界"
+    subtitle="34's Lab — 固件工程师的成长实验室"
+  />
+
+  <section class="sections-grid">
+    <div class="grid grid-4">
+      {sections.map(section => (
+        <SectionCard {...section} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sections-grid {
+    padding: var(--spacing-2xl) 0;
+  }
+</style>

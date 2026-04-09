@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projectEntries = await getCollection('projects');
+---
+
+<BaseLayout title="项目">
+  <section class="page-header">
+    <h1>项目展示</h1>
+    <p class="page-desc">固件开发实践项目，从 MCU 实验到驱动学习</p>
+  </section>
+
+  <section class="projects-grid">
+    <div class="grid grid-2">
+      {projectEntries.map(entry => (
+        <ProjectCard
+          title={entry.data.title}
+          description={entry.data.description}
+          tags={entry.data.tags}
+          date={entry.data.date.toLocaleDateString('zh-CN')}
+          href={`/projects/${entry.slug}`}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .page-header h1 {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .page-desc {
+    color: var(--color-olive-gray);
+    font-size: 1rem;
+  }
+
+  .projects-grid {
+    padding-bottom: var(--spacing-2xl);
+  }
+</style>

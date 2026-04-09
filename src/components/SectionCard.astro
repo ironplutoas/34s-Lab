@@ -1,0 +1,57 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  icon: string;
+}
+
+const { href, title, description, icon } = Astro.props;
+---
+
+<a href={href} class="section-card">
+  <div class="card-icon" set:html={icon} />
+  <h3 class="card-title">{title}</h3>
+  <p class="card-desc">{description}</p>
+</a>
+
+<style>
+  .section-card {
+    display: block;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-border-cream);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .section-card:hover {
+    transform: translateY(-4px);
+    box-shadow: rgba(0,0,0,0.05) 0px 8px 32px;
+  }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto var(--spacing-md);
+    color: var(--color-terracotta);
+  }
+
+  .card-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-near-black);
+  }
+
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--color-olive-gray);
+    line-height: 1.5;
+  }
+</style>
